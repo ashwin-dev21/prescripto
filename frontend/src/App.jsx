@@ -1,5 +1,5 @@
 import React from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import About from './pages/About'
 import Contact from './pages/Contact'
@@ -14,12 +14,14 @@ import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 
 const App = () => {
+  const location = useLocation()
+  const hideLayout = location.pathname === '/login'
+
   return (
     <div className='mx-4 sm:mx-[10%]'>
-      {/* ToastContainer properly closed */}
       <ToastContainer position="top-right" autoClose={3000} />
 
-      <Navbar />
+      {!hideLayout && <Navbar />}
 
       <Routes>
         <Route path='/' element={<Home />} />
@@ -33,7 +35,7 @@ const App = () => {
         <Route path='/appointment/:docId' element={<Appointment />} />
       </Routes>
 
-      <Footer />
+      {!hideLayout && <Footer />}
     </div>
   )
 }
