@@ -1,22 +1,20 @@
 import { useContext } from 'react'
+import { Navigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
 import Header from '../components/Header'
-import SpecialityMenu from '../components/SpecialityMenu' // Fix the name here
-import Login from './Login'
+import SpecialityMenu from '../components/SpecialityMenu'
 
 const Home = () => {
   const { token } = useContext(AppContext)
 
+  if (!token) {
+    return <Navigate to='/login' replace />
+  }
+
   return (
     <div>
-      {token ? (
-        <>
-          <Header />
-          <SpecialityMenu />
-        </>
-      ) : (
-        <Login />
-      )}
+      <Header />
+      <SpecialityMenu />
     </div>
   )
 }
