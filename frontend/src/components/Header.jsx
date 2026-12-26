@@ -1,27 +1,51 @@
-import React from 'react'
-import {assets} from '../assets/assets'
-
+import React from 'react';
+import { assets } from '../assets/assets';
 
 const Header = () => {
   return (
-    <div className='flex flex-col md:flex-row flex-wrap bg-primary rounded-lg px-4 py-8 md:px-10 lg:px-20'>
-        {/* Left Side */}
-            <div className='flex flex-col gap-6 items-start justify-center md:gap-10 lg:gap-12 w-full m-auto md:w-1/2'>
-            <p className='text-3xl md:text-4xl lg:text-5xl text-white font-semibold leading-tight md:leading-tight lg:leading-tight'>Book Appoitments <br className='hidden md:block'/>With Experienced Doctors</p>
-                <div className='flex flex-col md:flex-row items-center gap-4 text-white text-sm font-light'>
-                 <img  className='w-28' src={assets.group_profiles} alt='doctor'/>
-                 <p>Here Are The Group Of Experienced Doctors.</p>
-                </div>
-                <a href='#speciality' className='flex items-center gap-2 bg-white px-8 py-3 rounded-full text-gray-600 text-sm m-auto md:m-0 hover:scale-105 transition-all duration-300 p-5'>Book Appoitment <img className='w-4' src={assets.arrow_icon} alt='book appointment'/></a>
-            </div>
+    <header className="flex flex-col md:flex-row flex-wrap bg-primary rounded-2xl px-6 md:px-10 lg:px-20 overflow-hidden shadow-lg">
+      {/* Left Side */}
+      <div className="md:w-1/2 flex flex-col items-start justify-center gap-6 py-12 md:py-[10vw] md:mb-5` m-auto text-center md:text-left">
+        <h1 className="text-3xl md:text-4xl lg:text-5xl text-white font-semibold leading-tight w-full">
+          Book Appointments <br className="hidden md:block" />
+          With Trusted Doctors
+        </h1>
 
-        {/* Right Side */}
-            <div className='md:w-1/2 relative'>
-                <img className='w-full md:absolute h-auto bottom-0 rounded-lg' src={assets.header_img} alt='doctor'/>
-            </div>
+        <div className="flex flex-col md:flex-row items-center gap-3 text-white/90 text-sm font-light w-full md:w-auto">
+          <img
+            className="w-28 object-contain"
+            src={assets.group_profiles}
+            alt="Group of doctors"
+          />
+          <p className="max-w-xs">
+            Simply browse through our extensive list of trusted doctors and schedule your appointment hassle-free.
+          </p>
+        </div>
 
-    </div>
-  ) 
-}
+        <a
+          href="#speciality"
+          className="group flex items-center gap-2 bg-white px-8 py-3.5 rounded-full text-gray-700 font-medium text-sm m-auto md:m-0 shadow-sm hover:shadow-md hover:scale-105 transition-all duration-300"
+        >
+          Book Appointment
+          <img
+            className="w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+            src={assets.arrow_icon}
+            alt=""
+            aria-hidden="true"
+          />
+        </a>
+      </div>
 
-export default Header
+      {/* Right Side */}
+      <div className="md:w-1/2 relative flex items-end">
+        <img
+          className="w-full md:absolute bottom-0 right-0 h-auto rounded-lg object-contain"
+          src={assets.header_img}
+          alt="Experienced medical professionals"
+        />
+      </div>
+    </header>
+  );
+};
+
+export default Header;
