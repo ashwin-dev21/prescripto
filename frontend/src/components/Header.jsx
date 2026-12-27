@@ -8,7 +8,7 @@ const Header = () => {
       <div className="md:w-1/2 flex flex-col items-start justify-center gap-6 py-12 md:py-[10vw] md:mb-5` m-auto text-center md:text-left">
         <h1 className="text-3xl md:text-4xl lg:text-5xl text-white font-semibold leading-tight w-full">
           Book Appointments <br className="hidden md:block" />
-          With Trusted Doctors
+          With Trusted Doctor
         </h1>
 
         <div className="flex flex-col md:flex-row items-center gap-3 text-white/90 text-sm font-light w-full md:w-auto">
