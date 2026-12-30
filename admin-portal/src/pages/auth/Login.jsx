@@ -92,7 +92,7 @@ const Login = () => {
               className="text-primary underline cursor-pointer"
               onClick={() => setState("Admin")}
             >
-              Click heree
+              Click here
             </span>
           </p>
         )}
